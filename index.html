@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Numera for Android</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="icon" id="fav">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--text:#111111;--text2:#525252;--text3:#8a8a8a}
+@media (prefers-color-scheme:dark){:root{--bg:#000000;--text:#eeeeee;--text2:#a1a1aa;--text3:#77777f}}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{flex:1 0 auto;display:grid;grid-template-rows:5fr auto auto auto 6fr;justify-items:center;text-align:center;padding:24px}
+#logo{grid-row:2}
+.tile{width:104px;height:104px;border:0;background:none;margin-bottom:20px;padding:0;cursor:pointer;position:relative;z-index:1;border-radius:22%;transition:transform .7s cubic-bezier(.65,0,.2,1)}
+.tile svg{width:100%;height:100%;display:block;overflow:visible}
+.edge{transition:opacity .5s}
+.stroke{fill:none;stroke:#fff6ee;stroke-width:31;stroke-linecap:round;stroke-linejoin:round;transition:stroke .5s}
+.tile:focus-visible{outline:2px solid var(--text);outline-offset:4px}
+.morphing .tile{transform:translateY(var(--drop,120px)) scale(2.1);transition:none}
+.morphing .stroke{stroke:#f97a2a;transition:none}
+.morphing .edge{opacity:0;transition:none}
+.rise{grid-row:4;align-self:start;padding-top:12px;display:flex;flex-direction:column;align-items:center;transition:opacity .5s .2s,transform .6s .2s cubic-bezier(.2,.7,.2,1)}
+.morphing .rise{opacity:0;transform:translateY(14px);pointer-events:none;transition:none}
+h1{font:800 2.2rem/1.1 'Inter',system-ui,sans-serif;letter-spacing:-.01em;grid-row:3;transition:opacity .5s .2s}
+.morphing h1{opacity:0;transition:none}
+.about{font-size:.95rem;line-height:1.6;color:var(--text2);max-width:300px;margin-bottom:18px}
+#meta{font-size:.72rem;color:var(--text3);min-height:1.5em;line-height:1.5;margin-bottom:16px;white-space:nowrap;display:flex;justify-content:center;gap:14px}
+#meta span{display:inline-flex;align-items:center;gap:5px}
+#meta svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:210px;height:50px;padding:0 28px;border-radius:99px;background:var(--text);color:var(--bg);font-weight:600;font-size:.95rem;text-decoration:none;transition:transform .15s,opacity .2s}
+.btn:hover{opacity:.86}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+.btn[aria-disabled=true]{opacity:.55;pointer-events:none}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.spin{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+[aria-disabled=true] .arrow,.btn:not([aria-disabled=true]) .spin{display:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition:none!important}.spin{animation-duration:1s!important;animation-iteration-count:infinite}}
+</style>
+</head>
+<body>
+<main id="main" class="morphing">
+  <button class="tile" id="logo" type="button" aria-label="Replay logo animation"><svg viewBox="0 0 426 426" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBC76"/><stop offset=".5" stop-color="#FB9148"/><stop offset="1" stop-color="#F97222"/></linearGradient></defs><path class="edge" d="M280.3,0.0C322.3,0.0 343.2,0.0 365.8,7.1C390.5,16.1 409.9,35.5 418.9,60.2C426.0,82.8 426.0,103.7 426.0,145.7L426.0,280.3C426.0,322.3 426.0,343.2 418.9,365.8C409.9,390.5 390.5,409.9 365.8,418.9C343.2,426.0 322.3,426.0 280.3,426.0L145.7,426.0C103.7,426.0 82.8,426.0 60.2,418.9C35.5,409.9 16.1,390.5 7.1,365.8C0.0,343.2 0.0,322.3 0.0,280.3L0.0,145.7C0.0,103.7 0.0,82.8 7.1,60.2C16.1,35.5 35.5,16.1 60.2,7.1C82.8,0.0 103.7,0.0 145.7,0.0Z" fill="url(#g)"/><g transform="translate(-43 -43)"><path class="stroke" id="slash" d="M256 176.85V334.15"/><path class="stroke" id="open" d="M199 204 148 256 199 307"/><path class="stroke" id="close" d="M313 204 364 256 313 307"/></g></svg></button>
+  <h1>Numera</h1>
+  <div class="rise">
+    <p class="about">Fortran and Mathematica-style maths on your phone, fully offline.</p>
+    <p id="meta" aria-live="polite">Checking the latest version</p>
+    <a class="btn" id="dl" draggable="false" aria-disabled="true">
+      <span class="spin"></span>
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/></svg>
+      <span id="label">Download APK</span>
+    </a>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+// Same timing as SplashView.kt: cursor blinks, tilts into the slash, < and > spring out.
+const part=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+const smooth=x=>x*x*(3-2*x);
+const spring=x=>1+2.7*Math.pow(x-1,3)+1.7*Math.pow(x-1,2);
+function draw(ms){
+  const tilt=smooth(part(ms,620,900)),out=part(ms,850,1350),inward=55*(1-spring(out));
+  $('slash').setAttribute('transform','rotate('+16.25*tilt+' 256 255.5)');
+  $('slash').style.opacity=ms>=260&&ms<420?0:1-.45*tilt;
+  [['open',1],['close',-1]].forEach(([id,dir])=>{
+    $(id).setAttribute('transform','translate('+dir*inward+' 0)');
+    $(id).style.opacity=smooth(part(ms,850,1050));
+  });
+}
+const END=1600;
+$('fav').href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="43 43 426 426"><path d="M323.3,43.0C365.3,43.0 386.2,43.0 408.8,50.1C433.5,59.1 452.9,78.5 461.9,103.2C469.0,125.8 469.0,146.7 469.0,188.7L469.0,323.3C469.0,365.3 469.0,386.2 461.9,408.8C452.9,433.5 433.5,452.9 408.8,461.9C386.2,469.0 365.3,469.0 323.3,469.0L188.7,469.0C146.7,469.0 125.8,469.0 103.2,461.9C78.5,452.9 59.1,433.5 50.1,408.8C43.0,386.2 43.0,365.3 43.0,323.3L43.0,188.7C43.0,146.7 43.0,125.8 50.1,103.2C59.1,78.5 78.5,59.1 103.2,50.1C125.8,43.0 146.7,43.0 188.7,43.0Z" fill="#F97A2A"/><path d="M199 204 148 256 199 307M313 204 364 256 313 307M278 180 234 331" fill="none" stroke="#fff" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+let playing=false;
+function morph(){
+  $('logo').style.visibility='';
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw(END);$('main').classList.remove('morphing');return}
+  if(playing)return;
+  playing=true;
+  $('logo').style.setProperty('--drop',innerHeight/2-$('logo').offsetTop-52+'px');
+  $('main').classList.add('morphing');
+  draw(0);
+  let start;
+  requestAnimationFrame(function tick(t){
+    start??=t;
+    draw(Math.min(END,t-start));
+    if(t-start<END)return requestAnimationFrame(tick);
+    setTimeout(()=>{$('main').classList.remove('morphing');playing=false},300);
+  });
+}
+$('logo').onclick=morph;
+$('logo').style.visibility='hidden';
+draw(END);
+Promise.race([(document.readyState==='complete'?Promise.resolve():new Promise(r=>addEventListener('load',r))).then(()=>document.fonts.ready),new Promise(r=>setTimeout(r,3000))]).then(()=>setTimeout(morph,120));
+function show(r){
+  $('meta').innerHTML=[
+    ['Version',r.version,'M3 12V4h8l10 10-8 8L3 12Zm5-3.5h.01'],
+    ['Released',r.date,'M4 6h16v15H4zM4 10h16M8 3v5m8-5v5'],
+    ['Size',r.size,'M4 5h16v14H4zM4 14h16M8 17h.01']
+  ].map(([label,value,d])=>'<span role="group" aria-label="'+label+' '+value+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>'+value+'</span>').join('');
+  $('dl').href=r.url;
+  $('dl').removeAttribute('aria-disabled');
+}
+document.addEventListener('contextmenu',e=>{if(e.target.closest('a'))e.preventDefault()});
+const RELEASE={version:'0.10',size:'65.4 MB',date:'23 Dec 2026',url:'https://github.com/brainorbit/app-numera/releases/download/v0.10/Numera-v0.10.apk'};
+// If the action did not fill that in, ask GitHub for the newest release
+async function latest(){
+  try{
+    const r=await(await fetch('https://api.github.com/repos/brainorbit/app-numera/releases/latest')).json();
+    const a=r.assets.find(a=>a.name.endsWith('.apk'));
+    show({version:r.tag_name.replace(/^v/,''),size:(a.size/1048576).toFixed(1)+' MB',url:a.browser_download_url,
+      date:new Date(r.published_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});
+  }catch(e){
+    $('meta').textContent='No release is available yet';
+    $('dl').querySelector('.spin').remove();
+  }
+}
+if(RELEASE)show(RELEASE);
+else latest();
+</script>
+</body>
+</html>
