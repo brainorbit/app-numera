@@ -89,7 +89,7 @@ a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
   <div class="veil" id="veil"></div>
   <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="App preview">
     <header><span>App preview</span><button id="shut" type="button" aria-label="Close preview">×</button></header>
-    <video id="trailer" muted loop playsinline controls preload="none"></video>
+    <video id="trailer" loop playsinline controls preload="none"></video>
   </div>
 </div>
 <script>
@@ -211,7 +211,8 @@ function place(full){
 function openPreview(){
   theme();clearTimeout(closing);$('modal').hidden=false;place(false);$('pop').offsetWidth;
   $('peek').style.visibility='hidden';$('modal').classList.add('open-pop');place(true);
-  $('trailer').currentTime=0;$('trailer').play().catch(()=>{});$('shut').focus({preventScroll:true});
+  const v=$('trailer');v.currentTime=0;v.muted=false;v.volume=1;v.play().catch(()=>{}); // never muted: if a browser blocks it, the play button starts it with sound
+  $('shut').focus({preventScroll:true});
 }
 function closePreview(){
   $('trailer').pause();$('modal').classList.remove('open-pop');place(false);
