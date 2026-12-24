@@ -49,6 +49,19 @@ a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 [aria-disabled=true] .arrow,.btn.open .arrow,.btn:not([aria-disabled=true]) .spin{display:none}
 @keyframes spin{to{transform:rotate(1turn)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition:none!important}.spin{animation-duration:1s!important;animation-iteration-count:infinite}}
+.peek{width:100%;margin-bottom:10px;border:0;cursor:pointer;font-family:inherit;background:none;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.peek svg{fill:var(--accent);stroke:none}
+.veil{position:fixed;inset:0;z-index:5;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);opacity:0;transition:opacity .4s}
+:root{--sheet:#FFFFFF}
+@media (prefers-color-scheme:dark){:root{--sheet:#141414}}
+.pop{position:fixed;z-index:6;overflow:hidden;background:var(--sheet);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.3);transition:left .5s,top .5s,width .5s,height .5s,border-radius .5s;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+.pop header{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 12px 0 20px;font:800 16px 'Nunito',system-ui,sans-serif}
+.pop header,.pop video{opacity:0;transition:opacity .25s}
+.pop video{display:block;width:calc(100% - 22px);aspect-ratio:1;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:var(--sheet)}
+.pop button{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--text);font-size:20px;cursor:pointer}
+.open-pop .veil{opacity:1}
+.open-pop .pop header,.open-pop .pop video{opacity:1;transition-delay:.2s}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -63,6 +76,7 @@ a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
     </div>
     <div class="rise">
       <p id="meta" aria-live="polite">Checking the latest version</p>
+      <button class="btn peek" id="peek" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>App preview</button>
       <a class="btn" id="dl" draggable="false" aria-disabled="true">
         <span class="spin"></span>
         <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-4 5 5 5-5M5 20h14"/></svg>
@@ -71,6 +85,13 @@ a{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
     </div>
   </div>
 </main>
+<div id="modal" hidden>
+  <div class="veil" id="veil"></div>
+  <div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="App preview">
+    <header><span>App preview</span><button id="shut" type="button" aria-label="Close preview">×</button></header>
+    <video id="trailer" muted loop playsinline controls preload="none"></video>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 // Same timing as SplashView.kt: cursor blinks, tilts into the slash, < and > spring out.
@@ -121,7 +142,7 @@ function show(r){
   buttons();
 }
 document.addEventListener('contextmenu',e=>{if(e.target.closest('a'))e.preventDefault()});
-const RELEASE={version:'0.23',size:'48.2 MB',date:'24 Dec 2026',url:'https://github.com/brainorbit/app-numera/releases/download/v0.23/Numera-v0.23.apk'};
+const RELEASE={version:'0.24',size:'48.2 MB',date:'24 Dec 2026',url:'https://github.com/brainorbit/app-numera/releases/download/v0.24/Numera-v0.24.apk'};
 // If the action did not fill that in, ask GitHub for the newest release
 async function latest(){
   try{
@@ -171,6 +192,34 @@ buttons();
 detect();
 // check again when the visitor comes back after installing or updating
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)detect()});
+// the trailer follows the light or dark theme
+const dark=matchMedia('(prefers-color-scheme:dark)');
+function theme(){
+  const t=dark.matches?'dark':'light',v=$('trailer');
+  if(v.dataset.theme===t)return;
+  v.dataset.theme=t;v.poster='media/poster-'+t+'.webp';v.src='media/trailer-'+t+'.mp4';
+}
+dark.addEventListener('change',()=>{theme();if(!$('modal').hidden)$('trailer').play().catch(()=>{})});
+// the App preview button morphs into the pop-up, and back again
+let closing=0;
+function place(full){
+  const r=$('peek').getBoundingClientRect(),w=Math.min(innerWidth-24,560,innerHeight-80),h=w+44; // header + square video + margin
+  Object.assign($('pop').style,full
+    ?{left:(innerWidth-w)/2+'px',top:(innerHeight-h)/2+'px',width:w+'px',height:h+'px',borderRadius:'28px'}
+    :{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',borderRadius:'99px'});
+}
+function openPreview(){
+  theme();clearTimeout(closing);$('modal').hidden=false;place(false);$('pop').offsetWidth;
+  $('peek').style.visibility='hidden';$('modal').classList.add('open-pop');place(true);
+  $('trailer').currentTime=0;$('trailer').play().catch(()=>{});$('shut').focus({preventScroll:true});
+}
+function closePreview(){
+  $('trailer').pause();$('modal').classList.remove('open-pop');place(false);
+  closing=setTimeout(()=>{$('modal').hidden=true;$('peek').style.visibility='';$('peek').focus({preventScroll:true})},500);
+}
+$('peek').onclick=openPreview;$('shut').onclick=$('veil').onclick=closePreview;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closePreview()});
+addEventListener('resize',()=>{if($('modal').classList.contains('open-pop'))place(true)});
 </script>
 </body>
 </html>
